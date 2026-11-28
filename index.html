@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover everyday fashion at StyleLoot.">
+<title>StyleLoot — Everyday Finds, Better Prices</title>
+<style>
+:root{--ink:#171717;--muted:#6b7280;--cream:#f7f5f0;--white:#fff;--accent:#d8ff3e;--line:#e8e7e2}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}.top{background:#171717;color:#fff;text-align:center;padding:9px 14px;font-size:12px;letter-spacing:.08em}
+header{max-width:1180px;margin:auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:25px;font-weight:950;letter-spacing:-1.5px}.logo span{background:var(--accent);padding:2px 6px;border-radius:5px}
+.nav{display:flex;gap:24px;font-size:13px;color:#555}.nav a{color:inherit;text-decoration:none}
+.hero{max-width:1180px;margin:8px auto 34px;padding:0 24px}.hero-inner{background:#20231c;color:white;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1.05fr .95fr;min-height:330px}
+.hero-copy{padding:54px 50px;align-self:center}.eyebrow{font-size:11px;letter-spacing:.18em;color:var(--accent);font-weight:800}.hero h1{font-size:clamp(38px,5vw,64px);line-height:.98;letter-spacing:-3px;margin:16px 0}.hero p{color:#c9c9c2;max-width:390px;line-height:1.65;font-size:14px}.hero-art{min-height:300px;background:linear-gradient(135deg,#d8ff3e,#a4bd34);display:flex;align-items:center;justify-content:center;position:relative}.hero-art img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;opacity:.88}.hero-tag{position:absolute;bottom:22px;right:22px;background:#171717;color:white;padding:11px 15px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.08em}
+.wrap{max-width:1180px;margin:auto;padding:0 24px}.section-head{display:flex;justify-content:space-between;align-items:end;margin:38px 0 18px}.section-head h2{font-size:28px;letter-spacing:-1px;margin:0}.section-head p{color:var(--muted);font-size:13px;margin:0}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.product{background:white;border-radius:16px;overflow:hidden;border:1px solid var(--line)}.photo{height:245px;background:#eee;position:relative}.photo img{width:100%;height:100%;object-fit:cover}.pill{position:absolute;top:13px;left:13px;background:var(--accent);padding:7px 10px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:.06em}.pbody{padding:17px}.pbody h3{margin:0 0 7px;font-size:16px}.desc{font-size:12px;color:var(--muted);margin:0 0 14px}.price-row{display:flex;align-items:center;gap:9px;margin-bottom:14px}.price{font-weight:900;font-size:20px}.old{color:#9ca3af;text-decoration:line-through;font-size:12px}.buy{border:0;background:#171717;color:white;border-radius:10px;padding:12px;width:100%;font-weight:800;font-size:13px}.buy:hover{background:#3a3a3a}
+.how{margin:44px 0 55px;background:white;border:1px solid var(--line);border-radius:18px;padding:25px}.how h2{font-size:22px;margin:0 0 20px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.step{background:var(--cream);padding:16px;border-radius:12px}.step b{display:block;margin-bottom:6px}.step p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}.num{font-size:11px;color:#777;font-weight:900;margin-bottom:9px}
+footer{background:#171717;color:white;padding:28px 24px}.foot{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;align-items:center}.foot p{font-size:12px;color:#aaa;margin:5px 0 0}.foot a{color:var(--accent);text-decoration:none;font-size:13px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#0009;z-index:10;padding:18px;overflow:auto}.modal-backdrop.show{display:flex;align-items:center;justify-content:center}.modal{background:white;border-radius:18px;width:min(520px,100%);padding:24px;position:relative;max-height:95vh;overflow:auto}.close{position:absolute;right:17px;top:13px;border:0;background:#eee;border-radius:50%;width:32px;height:32px;font-size:19px}.modal h2{margin:0 35px 5px 0;font-size:24px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}.chosen{background:var(--cream);padding:12px;border-radius:10px;margin-bottom:16px;font-size:13px;display:flex;justify-content:space-between;gap:10px}.field{display:block;font-size:12px;font-weight:800;margin:12px 0 6px}.modal input,.modal textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;outline:none}.modal input:focus,.modal textarea:focus{border-color:#777}.modal textarea{min-height:75px;resize:vertical}.send{margin-top:16px;background:#171717;color:white;border:0;border-radius:10px;width:100%;padding:14px;font-weight:900}.note{font-size:11px;color:#777;line-height:1.5;margin-top:12px}
+@media(max-width:760px){header{padding:18px}.nav{gap:12px;font-size:11px}.hero{padding:0 14px}.hero-inner{grid-template-columns:1fr}.hero-copy{padding:35px 27px 25px}.hero-art{min-height:190px}.wrap{padding:0 14px}.products{grid-template-columns:repeat(2,1fr);gap:11px}.photo{height:190px}.pbody{padding:13px}.pbody h3{font-size:14px}.desc{font-size:11px}.section-head{display:block}.section-head p{margin-top:6px}.steps{grid-template-columns:1fr}.foot{display:block}.foot a{display:inline-block;margin-top:15px}}
+@media(max-width:430px){.products{grid-template-columns:1fr 1fr}.photo{height:155px}.price{font-size:17px}.old{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="top">NEW FINDS • EVERYDAY STYLE • EASY ORDERING</div>
+<header>
+  <div class="logo">STYLE<span>LOOT</span></div>
+  <nav class="nav"><a href="#shop">Shop</a><a href="#how">How to order</a><a href="#contact">Contact</a></nav>
+</header>
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow">YOUR EVERYDAY STYLE EDIT</div>
+      <h1>Good finds.<br>Better prices.</h1>
+      <p>Explore handpicked fashion and everyday essentials. Choose your favourite, place your order, and we’ll get back to you with confirmation.</p>
+    </div>
+    <div class="hero-art">
+      <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1000&q=85" alt="Fashion collection">
+      <div class="hero-tag">FRESH PICKS</div>
+    </div>
+  </div>
+</section>
+<main class="wrap">
+  <section id="shop">
+    <div class="section-head"><div><h2>Shop the collection</h2><p>Demo products — replace these with your Meesho product details and prices.</p></div></div>
+    <div class="products" id="products"></div>
+  </section>
+  <section class="how" id="how">
+    <h2>Ordering is simple</h2>
+    <div class="steps">
+      <div class="step"><div class="num">01 / CHOOSE</div><b>Pick your product</b><p>Browse the collection and tap Buy Now on the item you like.</p></div>
+      <div class="step"><div class="num">02 / DETAILS</div><b>Share delivery details</b><p>Enter your name, phone number and complete delivery address.</p></div>
+      <div class="step"><div class="num">03 / CONFIRM</div><b>We confirm your order</b><p>Your order request opens in WhatsApp so we can confirm availability and delivery.</p></div>
+    </div>
+  </section>
+</main>
+<footer id="contact"><div class="foot"><div><div class="logo">STYLE<span>LOOT</span></div><p>Everyday finds, better prices.</p></div><a href="#" id="contactLink">Contact us on WhatsApp ↗</a></div></footer>
+
+<div class="modal-backdrop" id="backdrop">
+  <div class="modal">
+    <button class="close" id="close" aria-label="Close">×</button>
+    <h2>Place your order</h2>
+    <p class="sub">Fill in your delivery details. We’ll open WhatsApp with your order request.</p>
+    <div class="chosen"><span id="chosenName">Product</span><b id="chosenPrice">₹0</b></div>
+    <form id="orderForm">
+      <label class="field" for="customer">Full name</label><input id="customer" required placeholder="Your name" autocomplete="name">
+      <label class="field" for="phone">Mobile number</label><input id="phone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number">
+      <label class="field" for="address">Full delivery address</label><textarea id="address" required placeholder="House/flat, street, area, city, state, PIN code" autocomplete="street-address"></textarea>
+      <label class="field" for="payment">Preferred payment method</label>
+      <select id="payment" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;background:white"><option>Cash on Delivery (request)</option><option>Online payment (confirm with seller)</option></select>
+      <button class="send" type="submit">Send order on WhatsApp</button>
+    </form>
+    <p class="note">This is an order request, not an automatic confirmed order. Payment and delivery will be confirmed with the store before dispatch.</p>
+  </div>
+</div>
+<script>
+// EDIT THESE SETTINGS BEFORE PUBLISHING:
+const STORE_WHATSAPP = "919811833086"; // Replace with your WhatsApp number, including country code (91), no + or spaces.
+// No demo products are shown. Real products can be added here after you share them.
+const products = [];
+const grid=document.getElementById("products");
+if(products.length===0){
+  grid.innerHTML='<div style="grid-column:1/-1;background:#fff;border:1px dashed #c9c9c2;border-radius:16px;padding:34px 18px;text-align:center;color:#6b7280;font-size:14px">Our collection is coming soon. Check back shortly.</div>';
+}
+products.forEach((p,i)=>{const el=document.createElement("article");el.className="product";el.innerHTML=`<div class="photo"><img src="${p.image}" alt="${p.name}" loading="lazy"><span class="pill">${p.tag}</span></div><div class="pbody"><h3>${p.name}</h3><p class="desc">${p.desc}</p><div class="price-row"><span class="price">₹${p.price}</span><span class="old">₹${p.old}</span></div><button class="buy" data-index="${i}">BUY NOW →</button></div>`;grid.appendChild(el)});
+let selected=null;
+const backdrop=document.getElementById("backdrop");
+function openOrder(i){selected=products[i];document.getElementById("chosenName").textContent=selected.name;document.getElementById("chosenPrice").textContent="₹"+selected.price;backdrop.classList.add("show")}
+grid.addEventListener("click",e=>{const b=e.target.closest("button[data-index]");if(b)openOrder(Number(b.dataset.index))});
+document.getElementById("close").onclick=()=>backdrop.classList.remove("show");
+backdrop.addEventListener("click",e=>{if(e.target===backdrop)backdrop.classList.remove("show")});
+document.getElementById("orderForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ if(!selected)return;
+ if(STORE_WHATSAPP.includes("X")){alert("Before publishing, add your WhatsApp number in the STORE_WHATSAPP setting in this website file.");return}
+ const name=document.getElementById("customer").value.trim(),phone=document.getElementById("phone").value.trim(),address=document.getElementById("address").value.trim(),payment=document.getElementById("payment").value;
+ const msg=`Hi StyleLoot! I want to place an order.%0A%0AProduct: ${encodeURIComponent(selected.name)}%0APrice: ₹${selected.price}%0AName: ${encodeURIComponent(name)}%0ACustomer phone: ${encodeURIComponent(phone)}%0ADelivery address: ${encodeURIComponent(address)}%0APayment preference: ${encodeURIComponent(payment)}%0A%0APlease confirm availability and delivery.`;
+ window.open(`https://wa.me/${STORE_WHATSAPP}?text=${msg}`,"_blank");
+});
+document.getElementById("contactLink").onclick=e=>{e.preventDefault();if(STORE_WHATSAPP.includes("X"))alert("Add your WhatsApp number in STORE_WHATSAPP before publishing.");else window.open("https://wa.me/"+STORE_WHATSAPP,"_blank")};
+</script>
+</body>
+</html>
